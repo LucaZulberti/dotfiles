@@ -64,6 +64,18 @@ function reload-ssh-agent \
         end
     end
 
+    # Forwarded agents above take precedence over local desktop agents.
+    # The forwarding client may use either Bitwarden or 1Password.
+    for sock in "$HOME/.bitwarden-ssh-agent.sock" \
+            "$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock" \
+            "$HOME/.1password/agent.sock" \
+            "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" \
+            "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/ssh-agent.sock"
+        if test -S "$sock"; and not contains -- "$sock" $candidates
+            set -a candidates "$sock"
+        end
+    end
+
     for sock in $candidates
         set -l public_keys_file (mktemp)
         or continue

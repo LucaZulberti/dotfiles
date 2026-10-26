@@ -75,6 +75,23 @@ reload-ssh-agent() {
         fi
     done
 
+    # Forwarded agents above take precedence over local desktop agents.
+    # The forwarding client may use either Bitwarden or 1Password.
+    local desktop_sock
+    for desktop_sock in "$HOME/.bitwarden-ssh-agent.sock" \
+        "$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock" \
+        "$HOME/.1password/agent.sock" \
+        "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" \
+        "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/ssh-agent.sock"; do
+        if [[ -S $desktop_sock ]]; then
+            local already=0 c
+            for c in "${candidates[@]:-}"; do
+                [[ $c == "$desktop_sock" ]] && already=1 && break
+            done
+            [[ $already -eq 1 ]] || candidates+=("$desktop_sock")
+        fi
+    done
+
     for sock in "${candidates[@]:-}"; do
         [[ -n $sock ]] || continue
 
