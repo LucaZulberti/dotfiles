@@ -1,6 +1,9 @@
 # Read more about SSH config files: https://linux.die.net/man/5/ssh_config
 
 Host *
+{{- if and (eq .chezmoi.os "darwin") (ne .chezmoi.username "zulberti") }}
+    IdentityAgent "~/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+{{- end }}
     ForwardAgent yes
 
 {{- if eq .chezmoi.username "luca" }}

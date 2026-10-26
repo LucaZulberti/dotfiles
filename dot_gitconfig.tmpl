@@ -7,7 +7,7 @@
 	signingkey = {{ .gitlab_key }} IngeniArs GitLab
 {{- else }}
 	email = zulberti.luca@gmail.com
-	signingkey = {{ .github_key }} GitHub
+	signingkey = key::{{ .bitwarden.githubPublicKey }}
 {{- end }}
 [init]
 	defaultBranch = main
@@ -29,7 +29,9 @@
 	format = ssh
 [gpg "ssh"]
 	allowedSignersFile = {{ .chezmoi.homeDir }}/.config/git/allowed_signers
-{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+{{- if and (eq .chezmoi.os "darwin") (ne .chezmoi.username "zulberti") }}
+	program = /usr/bin/ssh-keygen
+{{- else if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
 	program = ssh-keygen.exe
 {{- end }}
 [core]

@@ -1,0 +1,10 @@
+# Public SSH keys only; private keys remain in the password manager.
+[bitwarden]
+githubPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEFW6MeBWnimu0H7WKsCtER9POA976/UbqzpqDzPi4t4"
+# Retain trust in signatures created before the migration.
+previousGithubPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMIaQ3fT8KsX48tCle8l5PBScP0nRwoiCXawdtHKLF/n"
+ingeniarsGitlabPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK2SL8pLQjAeBnonjZbcaNzt6SPXGo69GBWKrXhBHwU4"
+zulbertinetPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID3gkYPXeXGYuGK7Putu0mt9B8nti6q954btqPcea8ZZ"
+
+[bitwarden.items]
+gitlabToken = "0299259c-e6dd-4e07-b772-cc2c6f46a190"

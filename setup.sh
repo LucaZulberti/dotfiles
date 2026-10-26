@@ -134,6 +134,10 @@ if init_homebrew && command_exists brew; then
   # -----------------------------
 
   if homebrew_is_writable; then
+    if [[ $(current_user_name) != zulberti ]]; then
+      brew install rbw pinentry
+    fi
+
     brew install \
       bash-language-server \
       bat \
@@ -392,7 +396,7 @@ if command_exists chezmoi; then
 
   printf 'Verifying chezmoi managed files...\n'
   chezmoi verify || {
-    printf 'chezmoi verify failed — check template errors\n' >&2
+    printf 'chezmoi verify failed — check template errors or missing rbw items\n' >&2
     exit 1
   }
 else

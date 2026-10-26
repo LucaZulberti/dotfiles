@@ -1,1 +1,5 @@
-{{ .gitlab_token -}}
+{{- if eq .chezmoi.username "zulberti" -}}
+{{ .gitlab_token }}
+{{- else -}}
+{{ template "rbw-secret" (dict "items" .bitwarden.items "key" "gitlabToken" "field" "password") }}
+{{- end }}

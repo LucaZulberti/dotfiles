@@ -1,0 +1,15 @@
+{{- if not (and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft")) -}}
+# Keep valid forwarded/custom agents, replacing retired or stale local agents.
+{{ if eq .chezmoi.os "darwin" -}}
+set -l bitwarden_sock "$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+if not test -S "$bitwarden_sock"; and test -S "$HOME/.bitwarden-ssh-agent.sock"
+    set bitwarden_sock "$HOME/.bitwarden-ssh-agent.sock"
+end
+{{ else -}}
+set -l bitwarden_sock "$HOME/.bitwarden-ssh-agent.sock"
+{{ end -}}
+if not set -q SSH_AUTH_SOCK; or string match -qi '*1password*' -- "$SSH_AUTH_SOCK"; or string match -q '*com.apple.launchd.*' -- "$SSH_AUTH_SOCK"; or not test -S "$SSH_AUTH_SOCK"
+    set -gx SSH_AUTH_SOCK "$bitwarden_sock"
+end
+ln -sfn "$SSH_AUTH_SOCK" "$HOME/.agent.sock"
+{{ end -}}

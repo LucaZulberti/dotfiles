@@ -2,5 +2,6 @@
 luca.zulberti@ingeniars.com {{ .gitlab_key }}
 zulberti.luca@gmail.com {{ .github_key }}
 {{- else -}}
-zulberti.luca@gmail.com {{ .github_key }}
+zulberti.luca@gmail.com {{ .bitwarden.previousGithubPublicKey }}
+zulberti.luca@gmail.com {{ .bitwarden.githubPublicKey }}
 {{- end }}

@@ -1,0 +1,5 @@
+# Retired 1Password and renamed shell files.
+.config/fish/conf.d/onepassword.fish
+.config/fish/completions/op.fish
+.config/1Password/ssh/agent.toml
+.config/fish/functions/ssh-wsl.fish

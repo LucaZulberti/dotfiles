@@ -33,7 +33,7 @@ chezmoi status         # show which managed files differ
 - `.chezmoi.username` — current user
 - `.chezmoi.kernel.osrelease` — used to detect WSL (`contains "microsoft"`)
 
-Sensitive values (SSH public keys, netrc credentials) are not stored in the repo: `.chezmoi.toml.tmpl` asks for them with `promptStringOnce` on the first `chezmoi init`, and templates read them from the chezmoi data (`.github_key`, `.gitlab_key`, `.zulbertinet_key`, `.netrc_username`, `.netrc_password`, `.gitlab_token`). There is no password-manager dependency.
+Password-manager selection is based on the OS username. User `zulberti` (work) has no password-manager dependency: `.chezmoi.toml.tmpl` asks for the values with `promptStringOnce` on the first `chezmoi init`, and templates read them from the chezmoi data (`.github_key`, `.gitlab_key`, `.gitlab_token`, `.netrc_username`, `.netrc_password`). All other users use Bitwarden through chezmoi's native `rbw` integration. `bitwarden.items` contains item UUIDs, never passwords. Public SSH keys are in `.chezmoidata.toml`; never read or export private SSH keys. Configure rbw's account/server locally, outside this repository. Never commit account configuration or run login from shell startup. Preserve this work/personal split when editing shared templates.
 
 ## Platform-conditional files
 
