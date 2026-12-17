@@ -135,7 +135,6 @@ if init_homebrew && command_exists brew; then
 
   if homebrew_is_writable; then
     brew install \
-      1password-cli \
       bash-language-server \
       bat \
       bottom \
@@ -393,7 +392,7 @@ if command_exists chezmoi; then
 
   printf 'Verifying chezmoi managed files...\n'
   chezmoi verify || {
-    printf 'chezmoi verify failed — check template errors or missing 1Password items\n' >&2
+    printf 'chezmoi verify failed — check template errors\n' >&2
     exit 1
   }
 else
