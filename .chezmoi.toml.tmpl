@@ -1,6 +1,10 @@
-[onepassword]
-{{- if or (eq .chezmoi.username "luca") (and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft")) }}
-    mode = "account"
-{{- else }}
-    mode = "service"
-{{- end }}    
+[data]
+    github_key = {{ promptStringOnce . "github_key" "Chiave pubblica SSH GitHub (ssh-ed25519 AAAA...)" "" | quote }}
+    gitlab_key = {{ promptStringOnce . "gitlab_key" "Chiave pubblica SSH GitLab IngeniArs (ssh-ed25519 AAAA...)" "" | quote }}
+{{- if eq .chezmoi.username "luca" }}
+    zulbertinet_key = {{ promptStringOnce . "zulbertinet_key" "Chiave pubblica SSH Zulberti.NET (ssh-ed25519 AAAA...)" "" | quote }}
+{{- end }}
+{{- if eq .chezmoi.username "zulberti" }}
+    netrc_username = {{ promptStringOnce . "netrc_username" "Username download.ingeniars.com" "" | quote }}
+    netrc_password = {{ promptStringOnce . "netrc_password" "Password download.ingeniars.com" "" | quote }}
+{{- end }}

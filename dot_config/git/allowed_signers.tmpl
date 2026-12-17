@@ -1,7 +1,6 @@
 {{- if eq .chezmoi.username "zulberti" -}}
-luca.zulberti@ingeniars.com {{ onepasswordRead "op://IngeniArs/IngeniArs GitLab Key/public_key" }}
-zulberti.luca@gmail.com {{ onepasswordRead "op://IngeniArs/GitHub Key/public_key" }}
+luca.zulberti@ingeniars.com {{ .gitlab_key }}
+zulberti.luca@gmail.com {{ .github_key }}
 {{- else -}}
-zulberti.luca@gmail.com {{ onepasswordRead "op://Private/GitHub Key/public_key" }}
-zulberti.luca@gmail.com {{ onepasswordRead "op://IngeniArs/GitHub Key/public_key" }}
+zulberti.luca@gmail.com {{ .github_key }}
 {{- end }}

@@ -4,10 +4,10 @@
 	name = Luca Zulberti
 {{- if eq .chezmoi.username "zulberti" }}
 	email = luca.zulberti@ingeniars.com
-	signingkey = {{ onepasswordRead "op://IngeniArs/IngeniArs GitLab Key/public_key" }} IngeniArs GitLab
+	signingkey = {{ .gitlab_key }} IngeniArs GitLab
 {{- else }}
 	email = zulberti.luca@gmail.com
-	signingkey = {{ onepasswordRead "op://Private/GitHub Key/public_key" }} GitHub
+	signingkey = {{ .github_key }} GitHub
 {{- end }}
 [init]
 	defaultBranch = main
@@ -29,9 +29,7 @@
 	format = ssh
 [gpg "ssh"]
 	allowedSignersFile = {{ .chezmoi.homeDir }}/.config/git/allowed_signers
-{{- if eq .chezmoi.os "darwin" }}
-	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
-{{- else if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
 	program = ssh-keygen.exe
 {{- end }}
 [core]
