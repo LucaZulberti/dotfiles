@@ -33,7 +33,7 @@ chezmoi status         # show which managed files differ
 - `.chezmoi.username` — current user
 - `.chezmoi.kernel.osrelease` — used to detect WSL (`contains "microsoft"`)
 
-Sensitive values (SSH public keys, netrc credentials) are not stored in the repo: `.chezmoi.toml.tmpl` asks for them with `promptStringOnce` on the first `chezmoi init`, and templates read them from the chezmoi data (`.github_key`, `.gitlab_key`, `.zulbertinet_key`, `.netrc_username`, `.netrc_password`). There is no password-manager dependency.
+Sensitive values (SSH public keys, netrc credentials) are not stored in the repo: `.chezmoi.toml.tmpl` asks for them with `promptStringOnce` on the first `chezmoi init`, and templates read them from the chezmoi data (`.github_key`, `.gitlab_key`, `.zulbertinet_key`, `.netrc_username`, `.netrc_password`, `.gitlab_token`). There is no password-manager dependency.
 
 ## Platform-conditional files
 

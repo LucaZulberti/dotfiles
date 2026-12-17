@@ -1,4 +1,5 @@
 [data]
+    gitlab_token = {{ promptStringOnce . "gitlab_token" "GitLab CLI PAT (gitlab.ingeniars.com)" "" | quote }}
     github_key = {{ promptStringOnce . "github_key" "Chiave pubblica SSH GitHub (ssh-ed25519 AAAA...)" "" | quote }}
     gitlab_key = {{ promptStringOnce . "gitlab_key" "Chiave pubblica SSH GitLab IngeniArs (ssh-ed25519 AAAA...)" "" | quote }}
 {{- if eq .chezmoi.username "luca" }}
